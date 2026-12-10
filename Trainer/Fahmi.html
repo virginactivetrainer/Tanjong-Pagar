@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahmi Amin - Trainer Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f8f8;
+      color: #333;
+    }
+
+    .profile-card {
+      max-width: 1000px;
+      margin: 40px auto;
+      background-color: #d0001f;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .profile-image {
+      flex: 1 1 300px;
+      min-width: 300px;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-details {
+      flex: 2 1 400px;
+      padding: 30px;
+    }
+
+    .profile-details h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .profile-details h2 {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    .interests {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+
+    /* Skills / Certifications toggle */
+    .section-toggle {
+      margin-bottom: 20px;
+    }
+
+    .section-toggle button {
+      background-color: #fff;
+      color: #d0001f;
+      border: 2px solid #fff;
+      padding: 8px 16px;
+      margin-right: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .section-toggle button:hover {
+      background-color: #ffe5e8;
+    }
+
+    .section-toggle button.active {
+      background-color: transparent;
+      color: #fff;
+    }
+
+    .section-block {
+      background: #b8001a;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .section-block h3 {
+      margin-top: 0;
+      font-size: 1.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-block ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .section-block li {
+      margin: 6px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .section-block li::before {
+      content: "•";
+      color: white;
+      position: absolute;
+      left: 0;
+    }
+
+    .philosophy {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 20px;
+      border-left: 5px solid #ffffff;
+      margin-top: 20px;
+      border-radius: 6px;
+    }
+
+    .philosophy h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .philosophy p {
+      font-style: italic;
+      color: #f0f0f0;
+      margin: 0;
+    }
+
+    .contact-info {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #d0001f;
+      border-radius: 6px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.5em;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .notification {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+    }
+
+    .notification p {
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* Enquiry form */
+    .member-id-section {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #b8001a;
+      border-radius: 8px;
+    }
+
+    .member-id-section label {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .member-id-section input {
+      padding: 8px;
+      width: 80%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 6px 0 10px;
+      border-radius: 4px;
+      border: none;
+    }
+
+    .member-id-section button {
+      padding: 8px 12px;
+      background-color: #fff;
+      color: #d0001f;
+      font-weight: bold;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .member-id-section button:hover:not(:disabled) {
+      background-color: #ffe5e8;
+    }
+
+    .member-id-section button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #statusMsg {
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      background-color: #fff;
+      color: #d0001f;
+      border: 2px solid #fff;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .back-link:hover {
+      background-color: #ffe5e8;
+    }
+
+    /* Testimonials */
+    .testimonial-section {
+      background-color: #fff;
+      padding: 40px 20px;
+      margin: 40px auto;
+      border-top: 4px solid #d0001f;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      max-width: 1000px;
+    }
+
+    .testimonial-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      color: #333;
+    }
+
+    .testimonial-container h2 {
+      font-size: 2em;
+      color: #d0001f;
+      margin-bottom: 20px;
+    }
+
+    .placeholder {
+      font-style: italic;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <div class="profile-image">
+      <img src="Fahmie.jpg" alt="Fahmi Amin - Trainer" />
+    </div>
+
+    <div class="profile-details">
+      <h1>Fahmi</h1>
+      <h2>Coach</h2>
+
+      <div class="interests">
+        <strong>Into:</strong> Strength Training | Hypertrophy | Good food | Anime & TV shows
+      </div>
+
+      <div class="section-toggle">
+        <button type="button" id="btnSkills" onclick="showSkills()">Show Skills</button>
+        <button type="button" id="btnCerts" onclick="showCertifications()">Show Certifications</button>
+      </div>
+
+      <div id="toggle-section" class="section-block">
+        <h3 id="toggle-title">Skills</h3>
+        <ul id="toggle-content"></ul>
+      </div>
+
+      <div class="philosophy">
+        <h3>Philosophy</h3>
+        <p>"The best fitness routine is a combination between what you can stick to, and what gives you consistent results. Let's find out together what that means to you."</p>
+      </div>
+
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+
+        <div class="notification">
+          <p>Enter your name and Member ID and our trainer will contact you within 24-48 hours.</p>
+        </div>
+
+        <div class="member-id-section">
+          <label for="memberName">Your Name:</label>
+          <input type="text" id="memberName" placeholder="e.g. Alex Tan" autocomplete="name" />
+
+          <label for="memberId">Your Member ID:</label>
+          <input type="text" id="memberId" placeholder="e.g. 2202p1234" inputmode="numeric" autocomplete="off" /><br>
+
+          <button type="button" id="sendBtn" onclick="sendInquiry()">Send Enquiry</button>
+          <p id="statusMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <a class="back-link" href="../Main.html#trainers">← Back to Home</a>
+    </div>
+  </div>
+
+  <section class="testimonial-section">
+    <div class="testimonial-container">
+      <h2>Client Testimonials</h2>
+      <p class="placeholder">No testimonials available yet. Check back soon!</p>
+    </div>
+  </section>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+
+  <script>
+    // ---- CONFIG: only these change per trainer page ----
+    const TRAINER_NAME  = "Fahmi";
+    const TRAINER_EMAIL = "Fahmi.Amin@virginactive.com.sg";
+
+    // ---- Shared EmailJS settings (same on every trainer page) ----
+    const EMAILJS_PUBLIC_KEY  = "qUdVZtB3j1C_CeuW3";   // Account > General
+    const EMAILJS_SERVICE_ID  = "service_29dv5ul";   // Email Services
+    const EMAILJS_TEMPLATE_ID = "template_nokxx7t";  // Email Templates
+    // -----------------------------------------------------
+
+    const skills = [
+      "Strength Training",
+      "Muscle Hypertrophy",
+      "General Fitness",
+      "Body Recomposition"
+    ];
+
+    const certifications = [
+      "NCSF certified personal trainer"
+    ];
+
+    function renderList(title, items, activeBtnId) {
+      document.getElementById("toggle-title").textContent = title;
+      const ul = document.getElementById("toggle-content");
+      ul.innerHTML = "";
+      items.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+      document.getElementById("btnSkills").classList.toggle("active", activeBtnId === "btnSkills");
+      document.getElementById("btnCerts").classList.toggle("active", activeBtnId === "btnCerts");
+    }
+
+    function showSkills() { renderList("Skills", skills, "btnSkills"); }
+    function showCertifications() { renderList("Certifications", certifications, "btnCerts"); }
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.style.color = isError ? "#ffd6d6" : "#fff";
+    }
+
+    async function sendInquiry() {
+      const nameInput = document.getElementById("memberName");
+      const idInput = document.getElementById("memberId");
+      const btn = document.getElementById("sendBtn");
+      const memberName = nameInput.value.trim();
+      const memberId = idInput.value.trim();
+
+      if (!memberName) {
+        setStatus("Please enter your name.", true);
+        nameInput.focus();
+        return;
+      }
+
+      if (!/^[A-Za-z0-9-]{4,20}$/.test(memberId)) {
+        setStatus("Please enter a valid Member ID.", true);
+        idInput.focus();
+        return;
+      }
+
+      if (typeof emailjs === "undefined") {
+        setStatus("Email service failed to load. Please refresh and try again.", true);
+        return;
+      }
+
+      btn.disabled = true;
+      setStatus("Sending…", false);
+
+      try {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            to_email: TRAINER_EMAIL,
+            trainer_name: TRAINER_NAME,
+            From_Name: memberName,
+            Member_ID: memberId
+          },
+          { publicKey: EMAILJS_PUBLIC_KEY }
+        );
+        setStatus("Thank you! Your enquiry has been sent. We'll be in touch within 24-48 hours.", false);
+        nameInput.value = "";
+        idInput.value = "";
+      } catch (err) {
+        console.error(err);
+        setStatus("Sorry, something went wrong. Please try again or speak to a team member.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", showSkills);
+  </script>
+</body>
+</html>
