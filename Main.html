@@ -61,8 +61,28 @@
             transform: translateY(-4px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
         }
+        /* Anchor the crop near the top so faces are not cut off */
         .trainer-card img {
-            object-position: center center;
+            object-position: center 15%;
+        }
+
+        /* Certified Coaches: 3 columns, last row centered */
+        .coach-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+        .coach-grid > a {
+            width: 100%;
+        }
+        @media (min-width: 640px) {
+            .coach-grid > a { width: calc(50% - 0.75rem); }
+        }
+        @media (min-width: 1024px) {
+            .coach-grid > a { width: calc(33.333% - 1rem); }
         }
     </style>
 </head>
@@ -101,100 +121,101 @@
         <!-- Specialist Coaches Section -->
         <section id="trainers">
             <div class="text-center py-16 px-4">
-    <h2 class="text-3xl font-bold text-red-600 mb-12">Specialist Coaches</h2>
-    <div class="flex justify-center">
-        <div class="grid grid-cols-1 md:grid-cols-1 gap-8 max-w-4xl">
-            <!-- Syam -->
-            <div class="flex justify-center">
-                <a href="Trainer/Syam.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
-                    <img src="Trainer/Syam.jpg" alt="Syam" class="w-full h-80 object-cover object-center"">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Syam</h3>
-                        <p class="text-red-600 text-sm font-medium">Fitness Manager & Specialist Coach</p>
+                <h2 class="text-3xl font-bold text-red-600 mb-12">Specialist Coaches</h2>
+                <div class="flex justify-center">
+                    <div class="grid grid-cols-1 md:grid-cols-1 gap-8 max-w-4xl">
+                        <!-- Syam -->
+                        <div class="flex justify-center">
+                            <a href="Trainer/Syam.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
+                                <img src="Trainer/Syam.jpg" alt="Syam" class="w-full h-80 object-cover object-center">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">Syam</h3>
+                                    <p class="text-red-600 text-sm font-medium">Fitness Manager & Specialist Coach</p>
+                                </div>
+                            </a>
+                        </div>
                     </div>
-                </a>
-            </div>
-    </div>
-</div>
-<!-- Senior Coaches -->
-<div class="text-center py-16 px-4 bg-gray-50">
-    <h2 class="text-3xl font-bold text-red-600 mb-12">Senior Coaches</h2>
-    <div class="flex justify-center">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
-            <!-- Kah Wei -->
-            <div class="flex justify-center">
-                <a href="Trainer/Kah_Wei.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
-                    <img src="Trainer/Kah Wei.jpeg" alt="Kah Wei" class="w-full h-80 object-cover object-center">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Kah Wei</h3>
-                        <p class="text-red-600 text-sm font-medium">Senior Coach</p>
-                    </div>
-                </a>
+                </div>
             </div>
 
-            <!-- Ivan -->
-            <div class="flex justify-center">
-                <a href="Trainer/ivan.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
-                    <img src="Trainer/Ivan.jpg" alt="Ivan" class="w-full h-80 object-cover object-center">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Ivan</h3>
-                        <p class="text-red-600 text-sm font-medium">Senior Coach</p>
+            <!-- Senior Coaches -->
+            <div class="text-center py-16 px-4 bg-gray-50">
+                <h2 class="text-3xl font-bold text-red-600 mb-12">Senior Coaches</h2>
+                <div class="flex justify-center">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
+                        <!-- Kah Wei -->
+                        <div class="flex justify-center">
+                            <a href="Trainer/Kah_Wei.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
+                                <img src="Trainer/Kah Wei.jpeg" alt="Kah Wei" class="w-full h-80 object-cover object-center">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">Kah Wei</h3>
+                                    <p class="text-red-600 text-sm font-medium">Senior Coach</p>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Ivan -->
+                        <div class="flex justify-center">
+                            <a href="Trainer/ivan.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl w-full max-w-xs">
+                                <img src="Trainer/Ivan.jpg" alt="Ivan" class="w-full h-80 object-cover object-center">
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2">Ivan</h3>
+                                    <p class="text-red-600 text-sm font-medium">Senior Coach</p>
+                                </div>
+                            </a>
+                        </div>
                     </div>
-                </a>
+                </div>
             </div>
-        </div>
-    </div>
-</div>
+
             <!-- Coaches -->
             <div class="text-center py-16 px-4">
                 <h2 class="text-3xl font-bold text-red-600 mb-12">Certified Coaches</h2>
-                <div class="flex justify-center">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 max-w-7xl w-full">
-                        <a href="Trainer/shawn.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Shawn.jpg" alt="Shawn" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Shawn</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Li_Ting.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Li Ting.jpg" alt="Li Ting" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Li Ting</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/kheng.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Kheng.jpg" alt="Kheng" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Kheng</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/roy.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Roy.jpg" alt="Roy" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Roy</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Firdanil.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Firdnail.jpg" alt="Firdanil" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Firdanil</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Kar Thing.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Karthing.jpg" alt="Kar Thing" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Kar Thing</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Tiffany.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Tiffany.png" alt="Tiffany Teo" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Tiffany Teo</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Glenn.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Glen Teo.jpg" alt="Glenn" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Glenn</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Zett.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Zett.jpg" alt="Zett" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Zett</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                        <a href="Trainer/Skyla.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Skyla Wade.jpg" alt="skyla" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Skyla</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                         <a href="Trainer/Fahmi.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
-                            <img src="Trainer/Fahmi.jpg" alt="Fahmi" class="w-full h-80 object-cover">
-                            <div class="p-6 text-center"><h3 class="text-xl font-bold">Fahmi</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
-                        </a>
-                    </div>
+                <div class="coach-grid">
+                    <a href="Trainer/shawn.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Shawn.jpg" alt="Shawn" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Shawn</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Li_Ting.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Li Ting.jpg" alt="Li Ting" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Li Ting</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/kheng.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Kheng.jpg" alt="Kheng" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Kheng</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/roy.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Roy.jpg" alt="Roy" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Roy</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Firdanil.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Firdnail.jpg" alt="Firdanil" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Firdanil</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Kar Thing.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Karthing.jpg" alt="Kar Thing" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Kar Thing</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Tiffany.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Tiffany.png" alt="Tiffany Teo" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Tiffany Teo</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Glenn.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Glen Teo.jpg" alt="Glenn" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Glenn</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Zett.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Zett.jpg" alt="Zett" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Zett</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Skyla.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Skyla Wade.jpg" alt="Skyla" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Skyla</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
+                    <a href="Trainer/Fahmi.html" class="trainer-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl">
+                        <img src="Trainer/Fahmi.jpg" alt="Fahmi" class="w-full h-80 object-cover">
+                        <div class="p-6 text-center"><h3 class="text-xl font-bold">Fahmi</h3><p class="text-red-600 text-sm font-medium">Coach</p></div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -362,9 +383,9 @@
                 <h2 class="text-4xl font-bold mb-12 relative pb-4 after:content-[''] after:block after:w-20 after:h-1 after:bg-red-600 after:mx-auto after:mt-4">
                     Contact Us
                 </h2>
-                
+
                 <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-2xl p-8">
-                    <form id="membershipForm" class="space-y-6" action="https://formspree.io/f/xanolrbw" method="POST">
+                    <form id="membershipForm" class="space-y-6" action="https://formspree.io/f/xpwdngnd" method="POST">
                         <div>
                             <label for="memberId" class="block text-lg font-medium mb-2 text-gray-700">Member ID Number</label>
                             <input type="text" id="memberId" name="memberId" required class="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Enter your member ID" />
@@ -395,14 +416,14 @@
                                 </optgroup>
                             </select>
                         </div>
-                        
+
                         <div class="mt-4 flex items-center">
                             <input type="checkbox" id="pdaConsent" required class="w-6 h-6 accent-red-600 border-gray-300 rounded" />
                             <label for="pdaConsent" class="ml-3 text-lg font-medium text-gray-700">
                                 I understand that my data will be used in accordance with our Privacy & Data Handling practices.
                             </label>
                         </div>
-                        
+
                         <button type="submit" class="w-full bg-red-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-red-700 transition-colors duration-300 text-lg mt-4">
                             Submit Request
                         </button>
@@ -442,15 +463,15 @@
 
         // Coach type selector functionality
         const coachTypeSelect = document.getElementById('coachType');
-        
+
         function updatePrices() {
             const selectedValue = coachTypeSelect.value;
-            
+
             // Hide all prices first
             document.querySelectorAll('.coach-price, .senior-price, .specialist-price').forEach(el => {
                 el.classList.add('hidden');
             });
-            
+
             // Show the selected prices
             if (selectedValue === 'coach') {
                 document.querySelectorAll('.coach-price').forEach(el => el.classList.remove('hidden'));
@@ -470,7 +491,7 @@
         // Update prices when selection changes
         coachTypeSelect.addEventListener('change', updatePrices);
 
-        // Form submission handler
+        // Form submission handler (uses the form's own action URL)
         document.getElementById('membershipForm').addEventListener('submit', function(e) {
             e.preventDefault();
 
@@ -482,7 +503,7 @@
             const form = this;
             const formData = new FormData(form);
 
-            fetch('https://formspree.io/f/xpwdngnd', {
+            fetch(form.action, {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json'
@@ -505,11 +526,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
